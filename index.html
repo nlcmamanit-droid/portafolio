@@ -236,6 +236,15 @@ dialog::backdrop{background:rgba(28,4,7,.7)}
 .pj-foot a{font-size:clamp(17px,1.8vw,24px)}
 @media (max-width:900px){.posts,.reels{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:700px){.posts,.reels{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gal .t.p12{width:100%}}
+/* fotos puestas solo por nombre de archivo */
+.photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:24px}
+.photo .st{z-index:1}
+.scr>img.full{width:100%;height:100%;object-fit:cover}
+.scr .ip>img,.scr .ip{overflow:hidden}.scr .ip.con{padding:0}.scr .ip>img{width:100%;height:100%;object-fit:cover}
+.g9 span{overflow:hidden}.g9 img,.apps img{display:block;width:100%;height:100%;object-fit:cover}
+.br>img{display:block;width:100%;height:auto}
+.word.con{background:none;min-height:0;height:auto}.word>img{display:block;width:100%;max-height:44vh;object-fit:cover;border-radius:22px}
+.apps span{overflow:hidden}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}dialog{animation:none}}
 </style>
 </head>
@@ -376,7 +385,9 @@ P.forEach(function(p){Object.assign(p,X[p.id])});
 var C=typeof CONTENIDO==="object"?CONTENIDO:{};
 function ruta(n){return /^https?:|^data:/.test(n)?n:"img/"+encodeURI(n)}
 P.forEach(function(p){var o=C[p.id]||{};p.posts=o.posts||[];p.reels=o.reels||[];
-if(o.principal)p.media=[{t:"img",s:ruta(o.principal),a:p.t,c:"w"}].concat(p.media.slice(1))});
+if(o.principal)p.media=[{t:"img",s:ruta(o.principal),a:p.t,c:"w"}].concat(p.media.slice(1));
+/* "galeria" cambia las fotos sin mover el orden ni las formas */
+var g=o.galeria||[];p.media=p.media.map(function(m,i){return i&&g[i-1]?{t:"img",s:ruta(g[i-1]),a:p.t,c:m.c}:m})});
 [].forEach.call(document.querySelectorAll(".coll .pt"),function(t,i){
 var cols=document.querySelectorAll(".coll>div"),col=[].indexOf.call(cols,t.parentNode),fila=[].indexOf.call(t.parentNode.children,t);
 var n=(C.portada||[])[fila*cols.length+col];if(!n)return;var im=new Image();
@@ -413,7 +424,7 @@ var pr=el("div","proc"),cols=el("div","cols");pr.appendChild(el("span","mono","E
 if(r[1])d.appendChild(el("p","",r[1]));else{var t=el("div","tags");p.sw.split(", ").forEach(function(x){t.appendChild(el("span","",x))});d.appendChild(t)}cols.appendChild(d)});
 pr.appendChild(cols);
 if(!p.posts.length){var g=el("div","gal");p.media.slice(1).forEach(function(m){g.appendChild(shot(m))});w.appendChild(g)}
-bloque(w,"Posts","posts",p.posts,foto);bloque(w,"Reels","reels",p.reels,reel);w.appendChild(pr);
+bloque(w,p.titulo||"Posts","posts",p.posts,foto);bloque(w,"Reels","reels",p.reels,reel);w.appendChild(pr);
 var n=lk("","next","#"+nx.id);n.appendChild(el("span","mono","Siguiente proyecto →"));n.appendChild(el("b","",nx.h));n.appendChild(el("span","",nx.s));w.appendChild(n);
 pj.appendChild(w);
 var f=el("footer","pj-foot");f.appendChild(el("p","","Contacto"));f.appendChild(lk("nlcmamanit@gmail.com","","mailto:nlcmamanit@gmail.com"));f.appendChild(el("div","","+51 963 035 254 · LinkedIn @pamelamamani · Lima, Perú"));pj.appendChild(f);
@@ -423,6 +434,52 @@ function route(){var h=location.hash.slice(1),i=-1;P.forEach(function(x,n){if(x.
 if(i>=0){show(i);return}
 if(!pj.hidden){pj.hidden=true;pj.textContent="";main.hidden=false;var t=h&&document.getElementById(h);if(t)t.scrollIntoView({behavior:"instant"});else window.scrollTo(0,0)}}
 window.addEventListener("hashchange",route);route();
+
+/* ===== FOTOS POR NOMBRE: basta con subirlas a la carpeta img ===== */
+var EXT=["jpg","png","jpeg","webp","JPG","PNG"];
+function probar(src){return new Promise(function(ok){var im=new Image();im.onload=function(){ok(src)};im.onerror=function(){ok(null)};im.src=src})}
+function buscar(nombre,k){k=k||0;if(k>=EXT.length)return Promise.resolve(null);
+return probar("img/"+nombre+"."+EXT[k]).then(function(s){return s||buscar(nombre,k+1)})}
+function serie(pre,max,n,lista){n=n||1;lista=lista||[];if(n>max)return Promise.resolve(lista);
+return buscar(pre+"-"+n).then(function(s){if(!s)return lista;lista.push(s);return serie(pre,max,n+1,lista)})}
+function pon(caja,src,clase){if(!caja||!src)return;var im=el("img",clase);im.alt="";im.src=src;caja.textContent="";caja.appendChild(im)}
+function uno(nombre,hacer){return buscar(nombre).then(function(s){if(s)hacer(s)})}
+
+/* Sobre mí */
+uno("foto",function(s){var f=document.querySelector(".photo"),st=[].slice.call(f.querySelectorAll(".st"));pon(f,s);st.forEach(function(x){f.appendChild(x)})});
+/* Celulares de "redes que se mueven" */
+var tel=document.querySelectorAll(".phones .scr");
+[0,2].forEach(function(i){uno("celular-"+(i+1),function(s){var c=tel[i].querySelector(".ip");c.classList.add("con");pon(c,s)})});
+uno("celular-2",function(s){pon(tel[1],s,"full")});
+/* Tienda online y GEDK */
+uno("tienda",function(s){var b=document.querySelector(".br"),bar=b.querySelector(".bar");pon(b,s);b.insertBefore(bar,b.firstChild)});
+uno("gedk-logo",function(s){var w=document.querySelector(".word");w.classList.add("con");pon(w,s)});
+["bolsa","botella","tarjetas"].forEach(function(n,i){uno("gedk-"+n,function(s){pon(document.querySelectorAll(".apps span")[i],s)})});
+
+/* Portada de inicio: inicio-1 ... inicio-12 */
+var fichas=[];(function(){var cols=document.querySelectorAll(".coll>div");for(var f=0;f<4;f++)for(var c=0;c<3;c++)fichas.push(cols[c].children[f])})();
+serie("inicio",12).then(function(l){l.forEach(function(src,i){var t=fichas[i],im=new Image();im.alt="";
+im.onload=function(){t.textContent="";t.className="pt foto";t.style.removeProperty("--a");t.appendChild(im)};im.src=src})});
+
+/* Proyectos: portada-N y la serie de cada uno */
+var PLAN={"social-baterias":["portada-1","baterias"],"social-gedk":["portada-2","gedk"],"web-baterias":["portada-3","web","Capturas"],
+"branding-gedk":["portada-4"],"ama-fisa":["portada-5","ama","Piezas"],"campanas-upn":["portada-6","upn","Piezas"]};
+var PIEZAS=["gedk-bolsa","gedk-botella","gedk-taza","gedk-papeleria","gedk-tarjetas"];
+var series={};
+var tareas=P.map(function(p,i){var pl=PLAN[p.id];p.titulo=pl[2];
+return Promise.all([buscar(pl[0]),pl[1]?serie(pl[1],40):[],p.id==="branding-gedk"?Promise.all(PIEZAS.map(function(n){return buscar(n)})):null,
+p.id==="branding-gedk"?buscar("gedk-logo"):null]).then(function(r){
+var port=r[0]||r[3];if(port)p.media[0]={t:"img",s:port,a:p.t,c:"w"};
+series[p.id]=r[1];if(r[1].length)p.posts=r[1].map(function(s){return s.slice(4)});
+if(r[2])p.media=p.media.map(function(m,k){return k&&r[2][k-1]?{t:"img",s:r[2][k-1],a:p.t,c:m.c}:m});
+var th=rows.children[i].querySelector(".thumb");if(p.media[0].t!=="ph")pon(th,p.media[0].s)})});
+
+/* Los tres feeds: feed-xxx-1..9 o, si no hay, los posts del proyecto */
+Promise.all(tareas).then(function(){
+[["baterias","social-baterias"],["gedk","social-gedk"],["ama","ama-fisa"]].forEach(function(f,i){
+serie("feed-"+f[0],9).then(function(l){if(!l.length)l=series[f[1]];var c=document.querySelectorAll(".prof")[i].querySelectorAll(".g9 span");
+l.slice(0,9).forEach(function(src,k){pon(c[k],src)})})});
+if(!pj.hidden){var y=window.scrollY;route();window.scrollTo({top:y,behavior:"instant"})}});
 </script>
 </body>
 </html>
