@@ -13,12 +13,12 @@
 var CONTENIDO = {
 
   /* Imágenes de la portada, en orden (hasta 12). Ideal: 1080 x 1440 px */
-  portada: ["portada-1.jpg"],
+  portada: ["portada-1.png"],
 
   /* "principal" es la imagen grande de cada proyecto.
      Si pones "posts", reemplazan a las imágenes actuales de la galería. */
   "social-baterias": { principal: "",  posts: ["baterias-1.jpg", "baterias-2.jpg", "baterias-3.jpg", "baterias-4.jpg", "baterias-5.jpg", "baterias-6.jpg", "baterias-7.jpg","baterias-8.jpg"],
-  reels: ["https://www.tiktok.com/@bateriasaltoque/video/7466203641771281670?is_from_webapp=1&sender_device=pc&web_id=7425162966016935430",
+  reels: ["https://www.tiktok.com/@bateriasaltoque/video/7466203641771281670?is_from_webapp=1&sender_device=pc&web_id=7425162966016935430", "https://www.tiktok.com/@bateriasaltoque/video/7691087832579968264?is_from_webapp=1&sender_device=pc&web_id=7425162966016935430", 
           "https://www.tiktok.com/@bateriasaltoque/video/7552301385086176520?is_from_webapp=1&sender_device=pc&web_id=7425162966016935430", "https://www.tiktok.com/@bateriasaltoque/video/7546012777886911762?is_from_webapp=1&sender_device=pc&web_id=7425162966016935430"] },
   "social-gedk":     { principal: "", posts: [], reels: [] },
   "web-baterias":    { principal: "", posts: [], reels: [] },
