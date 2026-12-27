@@ -13,7 +13,7 @@
 var CONTENIDO = {
 
   /* Imágenes de la portada, en orden (hasta 12). Ideal: 1080 x 1440 px */
-  portada: ["portada-1.png","baterias-7.jpg","flyer.png", "webbat.jpeg", "valla.webp","baterias-1.jpg", "amaq.png", "flyeramaq.png"],
+  portada: ["baterias-1.jpg","fisa-1.png","baterias-7.jpg","jabolin-2.png", "webbat.jpeg","portada-2.jpg", "valla.webp","portada-1.png", "amaq.png", "flyeramaq.png","bolso.jpg"],
 
   /* "principal" es la imagen grande de cada proyecto.
      Si pones "posts", reemplazan a las imágenes actuales de la galería. */
