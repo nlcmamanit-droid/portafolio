@@ -462,7 +462,9 @@ if(p.larga){var du=el("div","duo"),iz=el("div","larga"),sc=el("div"),li=el("img"
 var quieto=false;["mouseenter","touchstart","focus"].forEach(function(e){sc.addEventListener(e,function(){quieto=true},{passive:true})});["mouseleave","touchend","blur"].forEach(function(e){sc.addEventListener(e,function(){quieto=false},{passive:true})});
 if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){var espera=0,t=setInterval(function(){if(!sc.isConnected){clearInterval(t);return}if(quieto)return;if(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-1){if(++espera>60){sc.scrollTop=0;espera=0}}else sc.scrollTop+=1},30)}p.posts.forEach(function(n){de.appendChild(foto(n))});du.appendChild(iz);du.appendChild(de);w.appendChild(du)}
 else bloque(w,p.titulo||"Posts",p.id==="amaq-fisa"?"posts iguales":"posts",p.posts,foto);
-(p.extra||[]).forEach(function(x){w.appendChild(el("h2","sub",x[0]));var f=el("figure","shot grande"),im=el("img");im.src=x[1];im.alt=x[0];f.appendChild(im);w.appendChild(f)});bloque(w,"Reels","reels",p.reels,reel);
+(p.extra||[]).forEach(function(x){w.appendChild(el("h2","sub",x[0]));var f=el("figure","shot grande"),im=el("img");im.src=x[1];im.alt=x[0];f.appendChild(im);w.appendChild(f)});
+if(p.historia){w.appendChild(el("h2","sub","Historias"));w.appendChild(shot({t:"img",s:p.historia,a:"Historias",c:"w"}))}
+bloque(w,"Reels","reels",p.reels,reel);
 var n=lk("","next","#"+nx.id);n.appendChild(el("span","mono","Siguiente proyecto →"));n.appendChild(el("b","",nx.h));n.appendChild(el("span","",nx.s));w.appendChild(n);
 pj.appendChild(w);
 var f=el("footer","pj-foot");f.appendChild(el("p","","Contacto"));f.appendChild(lk("nlcmamanit@gmail.com","","mailto:nlcmamanit@gmail.com"));f.appendChild(el("div","","+51 963 035 254 · LinkedIn @pamelamamani · Lima, Perú"));pj.appendChild(f);
@@ -518,6 +520,9 @@ P.forEach(function(p){if(p.id==="amaq-fisa")p.extra=[["Tarjetas navideñas",r[0]
 
 /* Captura larga de la web: web-larga */
 tareas.push(buscar("web-larga").then(function(s){P.forEach(function(p){if(p.id==="web-baterias")p.larga=s})}));
+
+/* Historias */
+tareas.push(buscar("historias").then(function(s){P.forEach(function(p){if(p.id==="social-baterias")p.historia=s})}));
 
 /* Los tres feeds: feed-xxx-1..9 o, si no hay, los posts del proyecto */
 Promise.all(tareas).then(function(){
