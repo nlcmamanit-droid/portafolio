@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234c050d'/%3E%3Ctext x='29' y='45' font-family='Arial Black,Arial' font-weight='900' font-size='42' text-anchor='middle' fill='%23fdfcf3'%3Ep%3C/text%3E%3Ccircle cx='48' cy='43' r='5' fill='%23bdc5cf'/%3E%3C/svg%3E">
 <style>
 :root{--cream:#fdfcf3;--mist:#bdc5cf;--wine:#4c050d;--mist-l:#e3e8ee;--mist-d:#8997a8;--slate:#2b3440;--line:rgba(43,52,64,.18);--disp:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--px:max(clamp(22px,5vw,64px),calc((100vw - 1200px)/2));
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -261,10 +262,24 @@ dialog::backdrop{background:rgba(28,4,7,.7)}
 .duo .lado{display:flex;flex-direction:column;gap:14px}
 .duo .lado .shot{aspect-ratio:auto}
 @media (max-width:700px){.duo{grid-template-columns:1fr}.duo .larga{height:70vh}}
+.menu{display:none}
+.sitio{display:inline-block;margin:28px 0 4px;background:#141414;color:#fff;border-radius:999px;padding:14px 22px;font:600 13px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.sitio:hover{background:var(--wine)}
+@media (max-width:700px){
+.hd .in{position:relative;display:flex;justify-content:space-between;align-items:center}
+.menu{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:11px;border:0;border-radius:999px;background:var(--wine);cursor:pointer}
+.menu i{display:block;height:2px;background:var(--cream);border-radius:2px;transition:transform .2s,opacity .2s}
+.menu.on i:nth-child(1){transform:translateY(7px) rotate(45deg)}.menu.on i:nth-child(2){opacity:0}.menu.on i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.hd nav{display:none;position:absolute;top:calc(100% + 8px);right:12px;left:12px;flex-direction:column;gap:0;overflow:visible;background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:8px;box-shadow:0 18px 40px rgba(43,52,64,.18);z-index:50}
+.hd nav.on{display:flex}
+.hd nav a{opacity:1;font-size:18px;padding:14px 16px;border-radius:12px}
+.hd nav a:active{background:var(--mist-l)}
+}
 </style>
 </head>
 <body>
 <header class="hd"><div class="in"><a class="logo" href="#inicio">pamela<i>.</i></a>
+<button class="menu" type="button" aria-label="Menú" aria-expanded="false"><i></i><i></i><i></i></button>
 <nav aria-label="Principal"><a href="#sobre-mi">Sobre mí</a><a href="#proyectos">Proyectos</a><a href="#skills">Skills</a><a href="#experiencia">Experiencia</a><a href="#contacto">Contacto</a></nav></div></header>
 
 <main id="inicio">
@@ -413,9 +428,13 @@ f.title="Reel";f.loading="lazy";f.allow="fullscreen; encrypted-media; picture-in
 if(y&&u.indexOf("shorts/")<0)d.className="wide";d.appendChild(f);
 if(k&&window.ResizeObserver)new ResizeObserver(function(){var w=d.clientWidth;if(!w)return;var z=Math.min(1,w/325);
 f.style.width=w/z+"px";f.style.height=d.clientHeight/z+"px";f.style.transformOrigin="0 0";f.style.transform="scale("+z+")"}).observe(d);return d}
-function bloque(w,titulo,clase,lista,hacer){if(!lista.length)return;w.appendChild(el("h2","sub",titulo));var g=el("div",clase);lista.forEach(function(x){g.appendChild(hacer(x))});w.appendChild(g)}
+function bloque(w,titulo,clase,lista,hacer){if(!lista.length)return;if(titulo!=="Capturas")w.appendChild(el("h2","sub",titulo));var g=el("div",clase);lista.forEach(function(x){g.appendChild(hacer(x))});w.appendChild(g)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function mk(m,full){var n;if(m.t==="vid"){n=el("video");n.src=m.s;n.muted=!full;n.playsInline=true;n.preload="metadata";if(full){n.controls=true;n.loop=true}}else{n=el("img");n.src=m.s;n.alt=m.a||"";n.loading="lazy"}return n}
+var mb=document.querySelector(".menu"),mn=document.querySelector(".hd nav");
+function menu(on){mn.classList.toggle("on",on);mb.classList.toggle("on",on);mb.setAttribute("aria-expanded",on)}
+mb.addEventListener("click",function(){menu(!mn.classList.contains("on"))});
+mn.addEventListener("click",function(e){if(e.target.closest("a"))menu(false)});
 var rows=document.getElementById("rows");
 P.forEach(function(p,i){var b=el("button","row");b.type="button";b.dataset.id=p.id;
 var th=el("div","thumb");if(p.media[0].t!=="ph")th.appendChild(mk(p.media[0],false));else th.textContent=String(i+1);
@@ -435,13 +454,15 @@ var pr=el("div","proc"),cols=el("div","cols");pr.appendChild(el("span","mono","E
 [["About the project",p.ab],["Result",p.re],["Softwares",null]].forEach(function(r,k){var d=el("div");d.appendChild(el("span","mono","0"+(k+1)));d.appendChild(el("h2","",r[0]));
 if(r[1])d.appendChild(el("p","",r[1]));else{var t=el("div","tags");p.sw.split(", ").forEach(function(x){t.appendChild(el("span","",x))});d.appendChild(t)}cols.appendChild(d)});
 pr.appendChild(cols);
+w.appendChild(pr);
+if(p.id==="web-baterias"){var vs=lk("Ver sitio web ↗","sitio","https://bateriasaltoque.pe/");vs.target="_blank";vs.rel="noopener";w.appendChild(vs)}
 if(!p.posts.length){var g=el("div","gal");p.media.slice(1).forEach(function(m){g.appendChild(shot(m))});w.appendChild(g)}
 if(p.larga){var du=el("div","duo"),iz=el("div","larga"),sc=el("div"),li=el("img"),de=el("div","lado");li.src=p.larga;li.alt="Web completa";sc.tabIndex=0;sc.appendChild(li);iz.appendChild(sc);
 /* desliza sola; se pausa con el mouse o el dedo encima */
 var quieto=false;["mouseenter","touchstart","focus"].forEach(function(e){sc.addEventListener(e,function(){quieto=true},{passive:true})});["mouseleave","touchend","blur"].forEach(function(e){sc.addEventListener(e,function(){quieto=false},{passive:true})});
-if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){var espera=0,t=setInterval(function(){if(!sc.isConnected){clearInterval(t);return}if(quieto)return;if(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-1){if(++espera>60){sc.scrollTop=0;espera=0}}else sc.scrollTop+=1},30)}p.posts.forEach(function(n){de.appendChild(foto(n))});du.appendChild(iz);du.appendChild(de);w.appendChild(el("h2","sub","Capturas"));w.appendChild(du)}
+if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){var espera=0,t=setInterval(function(){if(!sc.isConnected){clearInterval(t);return}if(quieto)return;if(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-1){if(++espera>60){sc.scrollTop=0;espera=0}}else sc.scrollTop+=1},30)}p.posts.forEach(function(n){de.appendChild(foto(n))});du.appendChild(iz);du.appendChild(de);w.appendChild(du)}
 else bloque(w,p.titulo||"Posts",p.id==="amaq-fisa"?"posts iguales":"posts",p.posts,foto);
-(p.extra||[]).forEach(function(x){w.appendChild(el("h2","sub",x[0]));var f=el("figure","shot grande"),im=el("img");im.src=x[1];im.alt=x[0];f.appendChild(im);w.appendChild(f)});bloque(w,"Reels","reels",p.reels,reel);w.appendChild(pr);
+(p.extra||[]).forEach(function(x){w.appendChild(el("h2","sub",x[0]));var f=el("figure","shot grande"),im=el("img");im.src=x[1];im.alt=x[0];f.appendChild(im);w.appendChild(f)});bloque(w,"Reels","reels",p.reels,reel);
 var n=lk("","next","#"+nx.id);n.appendChild(el("span","mono","Siguiente proyecto →"));n.appendChild(el("b","",nx.h));n.appendChild(el("span","",nx.s));w.appendChild(n);
 pj.appendChild(w);
 var f=el("footer","pj-foot");f.appendChild(el("p","","Contacto"));f.appendChild(lk("nlcmamanit@gmail.com","","mailto:nlcmamanit@gmail.com"));f.appendChild(el("div","","+51 963 035 254 · LinkedIn @pamelamamani · Lima, Perú"));pj.appendChild(f);
