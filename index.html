@@ -252,8 +252,8 @@ dialog::backdrop{background:rgba(28,4,7,.7)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}dialog{animation:none}}
 .photo{background:none;min-height:0;height:auto;aspect-ratio:736/1033;width:100%;max-width:min(460px,calc((100svh - 180px)*.71));justify-self:center;align-self:center}
 .photo>img{object-fit:contain;border-radius:0}
-.pj-top~.shot{aspect-ratio:auto;background:none}
-.pj-top~.shot img{width:auto;height:auto;max-width:100%;max-height:calc(100svh - 100px);margin:0 auto;border-radius:12px}
+.pj-top+.shot{aspect-ratio:auto}
+.pj-top+.shot img{width:100%;height:auto}
 </style>
 </head>
 <body>
