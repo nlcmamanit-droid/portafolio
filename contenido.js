@@ -25,6 +25,6 @@ var CONTENIDO = {
   "social-gedk":     { principal: "portada-2.jpg", posts: ["gedk-1.png", "gedk-2.png", "gedk-3.png", "gedk-4.png", "gedk-5.png", "gedk-6.png", "gedk-7.png", "gedk-8.png"], reels: [] },
   "web-baterias":    { principal: "", posts: [], reels: [] },
   "branding-gedk":   { principal: "", posts: [], reels: [] },
-  "ama-fisa":        { principal: "", posts: [], reels: [] },
+  "amaq-fisa":        { principal: "", posts: [], reels: [] },
   "campanas-upn":    { principal: "", posts: [], reels: [] }
 };
