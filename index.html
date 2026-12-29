@@ -274,7 +274,15 @@ dialog::backdrop{background:rgba(28,4,7,.7)}
 .hd nav.on{display:flex}
 .hd nav a{opacity:1;font-size:18px;padding:14px 16px;border-radius:12px}
 .hd nav a:active{background:var(--mist-l)}
-.apps span:nth-child(2) img{object-position:center 75%}
+}
+.apps{grid-template-columns:1fr 1fr 1.6fr}
+.apps span{position:relative;aspect-ratio:auto;height:220px}
+.apps span img{position:absolute;inset:0;object-position:center}
+.apps span:nth-child(2) img{object-position:center}
+@media (max-width:700px){
+.apps{grid-template-columns:1fr 1fr}
+.apps span{height:180px}
+.apps span:nth-child(3){grid-column:1/-1}
 }
 </style>
 </head>
