@@ -4,19 +4,33 @@
 
 /* ---------- 1. Estilos ---------- */
 var css = `
-#proyectos>#rows{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 18px;align-items:start}
-#rows .row{grid-column:span 2;display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;padding:0;border:0;background:none;text-align:left}
-#rows .row:nth-of-type(4),#rows .row:nth-of-type(5),#rows .row.acad{grid-column:span 3}
-#rows .thumb{width:100%;height:auto;aspect-ratio:4/3;border-radius:14px;margin-bottom:14px;font-size:44px}
-#rows .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-#rows .row:hover .thumb img,#rows .row:focus-visible .thumb img{transform:scale(1.07)}
+/* sección proyectos */
+#proyectos{background:var(--cream)}
+#proyectos>div:first-child.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+#proyectos .cab .t{font-weight:400;font-size:clamp(44px,6.4vw,104px);line-height:.95;margin-top:14px}
+#proyectos .cab .t b{display:block;font-weight:800}
+#proyectos .cab .num{text-align:right;margin-left:auto}
+#proyectos .cab .num b{display:block;font:800 clamp(56px,6.4vw,104px)/1 var(--disp);letter-spacing:-.04em;color:var(--wine)}
+#proyectos .cab .num span{font:500 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+#proyectos>#rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 18px;align-items:start}
+#rows .row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:14px 12px;align-items:start;align-content:start;width:100%;padding:0;border:0;background:none;text-align:left}
 #rows .row:hover{background:none}
-#rows .row h3{font-size:clamp(20px,1.9vw,28px)}
-#rows .row small{font:500 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;margin-top:8px}
-#rows .row em{display:block;align-self:flex-start;order:3;margin-top:10px;border:1.5px solid var(--wine);border-radius:999px;padding:5px 14px;font-size:12px}
+#rows .thumb{display:none}
+#rows .pic{grid-column:1/-1;position:relative;display:block;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--mist-l)}
+#rows .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#rows .cuenta,#rows .ver-mas{position:absolute;z-index:1;background:rgba(255,255,255,.92);color:#141414;border-radius:999px;font:600 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;opacity:0;transition:opacity .25s,translate .25s}
+#rows .cuenta{top:14px;left:14px;padding:5px 10px}
+#rows .ver-mas{right:14px;bottom:14px;padding:9px 16px;translate:0 8px}
+#rows .row.viendo .cuenta:not(:empty),#rows .row.viendo .ver-mas,#rows .row:focus-visible .ver-mas{opacity:1;translate:0 0}
+#rows .row h3{font-size:clamp(19px,1.6vw,26px);line-height:1.1}
+#rows .row small,#rows .der em,#rows .der span{display:block;font:500 11px/1.6 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;font-style:normal}
+#rows .row small{margin-top:6px;opacity:.65}
+#rows .der{text-align:right;max-width:13ch}
+#rows .der em{border:0;padding:0;border-radius:0;white-space:normal;color:var(--wine)}
+#rows .der span{margin-top:6px;opacity:.65}
 #rows .grupo{grid-column:1/-1;margin-top:22px;padding-top:24px;border-top:1px solid var(--wine);font:800 clamp(24px,2.6vw,36px)/1 var(--disp);letter-spacing:-.04em;color:var(--wine)}
-@media (max-width:900px){#rows .row,#rows .row:nth-of-type(n),#rows .row.acad{grid-column:span 3}}
-@media (max-width:600px){#rows .row,#rows .row:nth-of-type(n),#rows .row.acad{grid-column:1/-1}}
+@media (max-width:900px){#proyectos>#rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){#proyectos>#rows{grid-template-columns:minmax(0,1fr)}}
 
 #pj .posts.libres{align-items:start}
 #pj .posts.libres .shot{aspect-ratio:auto;height:auto}
@@ -88,10 +102,75 @@ if(k >= 0){
     });
   });
 }
-var texto = document.querySelector("#proyectos p");
-if(texto) texto.textContent = "Siete proyectos entre trabajo profesional y académico. Haz clic en cada uno para ver sus piezas.";
 /* enlaces antiguos */
 if(location.hash === "#campanas-upn") location.replace("#isushi");
+
+/* ---------- 2b. Tarjetas: al pasar el mouse cambian las fotos del proyecto ---------- */
+/* Foto de cada tarjeta. Para cambiarla sube img/card-ID.jpg (1080 × 1350), p. ej. card-isushi.jpg */
+var TAPA = {
+ "web-baterias":["portada-3.jpeg","60% 50%"], "social-baterias":["portada-1.jpg","60% 50%"], "social-gedk":["portada-2.jpg","50% 50%"],
+ "branding-gedk":["gedk-bolsa.jpg","50% 50%"], "amaq-fisa":["portada-5.png","50% 50%"],
+ "isushi":["valla.webp","52% 50%"], "supernova":["supernovaweb.png","46% 50%"]
+};
+/* Año de cada proyecto (opcional): escríbelo entre las comillas, p. ej. "2025" */
+var ANIO = {"web-baterias":"", "social-baterias":"", "social-gedk":"", "branding-gedk":"", "amaq-fisa":"", "isushi":"", "supernova":""};
+var VELOCIDAD = 300; /* milisegundos por foto: menos = más rápido */
+
+var cabeza = document.querySelector("#proyectos>div:first-child");
+cabeza.className = "cab";
+cabeza.innerHTML = '<div><span class="mono lab">Proyectos seleccionados</span><h2 class="t">Proyectos que<b>hice realidad.</b></h2></div>' +
+  '<div class="num"><b>' + P.length + '</b><span>proyectos · trabajo y universidad</span></div>';
+
+function fotosDe(p, tapa){
+  var l = [tapa];
+  function mas(s){ if(s && l.indexOf(s) < 0) l.push(s); }
+  (p.media || []).forEach(function(m){ if(m.t === "img") mas(m.s); });
+  (p.posts || []).forEach(function(n){ mas(ruta(n)); });
+  (p.extra || []).forEach(function(x){ mas(x[1]); });
+  return l.slice(0, 12);
+}
+var sinMouse = window.matchMedia && matchMedia("(hover: none)").matches;
+var reducir = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+[].forEach.call(document.querySelectorAll("#rows .row"), function(b){
+  var p = P.filter(function(x){ return x.id === b.dataset.id; })[0];
+  if(!p) return;
+  var t = TAPA[p.id] || ["", "50% 50%"], tapa = ruta(t[0]);
+  var pic = el("div","pic"), im = el("img"), cuenta = el("span","cuenta"), ver = el("span","ver-mas","VER →");
+  im.alt = ""; im.src = tapa; im.style.objectPosition = t[1];
+  pic.appendChild(im); pic.appendChild(cuenta); pic.appendChild(ver);
+  b.insertBefore(pic, b.firstChild);
+  var der = el("div","der"); der.appendChild(b.querySelector("em")); der.appendChild(el("span","",ANIO[p.id] || "")); b.appendChild(der);
+  buscar("card-" + p.id).then(function(s){ if(s){ tapa = s; im.src = s; im.style.objectPosition = "50% 50%"; } });
+
+  var reloj = null, cargadas = {};
+  function empezar(){
+    if(reloj || reducir) return;
+    b.classList.add("viendo");
+    var l = fotosDe(p, tapa), i = 0;
+    if(l.length < 2) return;
+    l.forEach(function(s){ if(!cargadas[s]){ var x = new Image(); x.src = s; cargadas[s] = x; } });
+    cuenta.textContent = "1/" + l.length;
+    reloj = setInterval(function(){
+      var j = (i + 1) % l.length, x = cargadas[l[j]];
+      if(!x.complete) return;          /* espera a que cargue para no parpadear */
+      i = j;
+      if(!x.naturalWidth) return;
+      im.src = l[i]; im.style.objectPosition = i ? "50% 50%" : t[1];
+      cuenta.textContent = (i + 1) + "/" + l.length;
+    }, VELOCIDAD);
+  }
+  function parar(){
+    clearInterval(reloj); reloj = null; b.classList.remove("viendo");
+    im.src = tapa; im.style.objectPosition = tapa === ruta(t[0]) ? t[1] : "50% 50%"; cuenta.textContent = "";
+  }
+  b.addEventListener("mouseenter", empezar);
+  b.addEventListener("mouseleave", parar);
+  b.addEventListener("click", parar);
+  /* en el celular no hay mouse: cambian solas cuando la tarjeta está en el centro */
+  if(sinMouse && "IntersectionObserver" in window)
+    new IntersectionObserver(function(e){ e[0].isIntersecting ? empezar() : parar(); }, {rootMargin:"-40% 0px -40% 0px"}).observe(pic);
+});
 
 /* ---------- 3. Movimiento al bajar ---------- */
 var quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
