@@ -5,7 +5,7 @@
 /* ---------- 1. Estilos ---------- */
 var css = `
 /* sección proyectos */
-#proyectos{background:#bdc5cf}
+#proyectos{background:linear-gradient(150deg,#e3e8ee,#c9d1db)}
 #proyectos>div:first-child.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 #proyectos .cab .t{font-weight:400;font-size:clamp(44px,6.4vw,104px);line-height:.95;margin-top:14px}
 #proyectos .cab .t b{display:block;font-weight:800}
