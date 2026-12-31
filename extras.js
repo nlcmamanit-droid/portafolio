@@ -5,7 +5,7 @@
 /* ---------- 1. Estilos ---------- */
 var css = `
 /* sección proyectos */
-#proyectos{background:var(--cream)}
+#proyectos{background:#bdc5cf}
 #proyectos>div:first-child.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 #proyectos .cab .t{font-weight:400;font-size:clamp(44px,6.4vw,104px);line-height:.95;margin-top:14px}
 #proyectos .cab .t b{display:block;font-weight:800}
@@ -28,7 +28,6 @@ var css = `
 #rows .der{text-align:right;max-width:13ch}
 #rows .der em{border:0;padding:0;border-radius:0;white-space:normal;color:var(--wine)}
 #rows .der span{margin-top:6px;opacity:.65}
-#rows .grupo{grid-column:1/-1;margin-top:22px;padding-top:24px;border-top:1px solid var(--wine);font:800 clamp(24px,2.6vw,36px)/1 var(--disp);letter-spacing:-.04em;color:var(--wine)}
 @media (max-width:900px){#proyectos>#rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){#proyectos>#rows{grid-template-columns:minmax(0,1fr)}}
 
@@ -91,7 +90,6 @@ if(k >= 0){
   });
   filas.replaceChild(tarjetas[0], vieja);
   filas.insertBefore(tarjetas[1], tarjetas[0].nextSibling);
-  filas.insertBefore(el("h3","grupo","proyectos académicos"), tarjetas[0]);
 
   /* Si subes isushi.jpg, supernova.jpg, isushi-1, supernova-1... se usan solos */
   nuevos.forEach(function(p, n){
