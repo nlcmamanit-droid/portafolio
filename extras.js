@@ -43,6 +43,10 @@ var css = `
 #pj .posts.libres .shot{aspect-ratio:auto;height:auto}
 #pj .posts.libres img{width:100%;height:auto}
 
+.cunas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.cunas span{display:block;margin-bottom:8px}
+.cunas audio{width:100%}
+
 /* aparecer al bajar */
 .ap{opacity:0;translate:0 36px}
 .ap.ver{opacity:1;translate:0 0;transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1)}
@@ -66,10 +70,11 @@ var tam = "Posts de Instagram: 1080 × 1440 px (3:4) · Afiches en su formato or
 var nuevos = [
  {id:"isushi", t:"iSushi", h:"iSushi", s:"Proyecto académico", m:"Campaña publicitaria · UPN",
   eye:"Proyecto académico · UPN", tg:["Proyecto académico","Campaña"],
-  intro:"Campaña creativa para iSushi, desarrollada como proyecto académico en la universidad.",
-  ab:"Proyecto académico de campaña publicitaria para iSushi, con el concepto “Cuando es iSushi se nota”.",
-  re:"Concepto de campaña y pieza de vía pública desarrollados desde el brief.",
-  sw:"Photoshop, Illustrator", portada:"valla.webp", piezas:[]},
+  intro:"¡Un rollo de sabor! Campaña integral para iSushi, creada en equipo como Dhalí Studios.",
+  ab:"Campaña académica para diferenciar a iSushi en la categoría de comida japonesa y conectar con el público joven. Concepto: “¡Un rollo de sabor!”, que convierte a los makis en protagonistas. Mi rol: Directora de Estrategia.",
+  re:"Campaña integral bajo un mismo concepto: 1 spot, 3 reels, 1 valla y 3 cuñas de radio.",
+  sw:"Photoshop, Illustrator, CapCut", portada:"valla.webp", piezas:[],
+  videos:["DfzHCW_ihQs","JqVrZz5C79E","Eajk4u6XY-c"].map(function(v){ return "https://www.youtube.com/shorts/" + v; })},
  {id:"supernova", t:"Halloween con Supernova", h:"Supernova", s:"Proyecto académico", m:"Campaña de Halloween · UPN",
   eye:"Proyecto académico · UPN", tg:["Proyecto académico","Campaña"],
   intro:"Campaña de Halloween para Supernova, desarrollada como proyecto académico en la universidad.",
@@ -83,7 +88,7 @@ if(k >= 0){
   nuevos.forEach(function(p){
     p.size = tam;
     p.media = [{t:"img", s:ruta(p.portada), a:p.t, c:"w"}];
-    p.posts = p.piezas; p.reels = []; p.titulo = "Piezas";
+    p.posts = p.piezas; p.reels = p.videos || []; p.titulo = "Piezas";
   });
   P.splice(k, 1, nuevos[0], nuevos[1]);
 
@@ -226,7 +231,24 @@ animar("#inicio .sl:not(.s1) .col>*, #inicio .photo, #inicio .phones, #inicio .f
 
 /* páginas de proyecto */
 var pagina = document.getElementById("pj");
+/* spot y cuñas de radio de iSushi */
+var DHALI = "https://dhali-create.github.io/dhali-studios/audio/";
+function extrasIsushi(){
+  var reels = pagina.querySelector(".reels");
+  if(location.hash !== "#isushi" || !reels || pagina.querySelector(".spot")) return;
+  var w = reels.parentNode, titulo = reels.previousSibling;
+  var spot = el("div","reels spot"); spot.appendChild(reel("https://www.youtube.com/embed/XUQXjkGz7iA"));
+  w.insertBefore(el("h2","sub","Spot publicitario"), titulo); w.insertBefore(spot, titulo);
+  var radio = el("div","cunas");
+  [1,2,3].forEach(function(n){
+    var d = el("div"), a = el("audio"); a.controls = true; a.preload = "none"; a.src = DHALI + "cuna" + n + ".mp3";
+    d.appendChild(el("span","mono","Cuña " + n)); d.appendChild(a); radio.appendChild(d);
+  });
+  var h = el("h2","sub","Cuñas de radio");
+  w.insertBefore(h, reels.nextSibling); w.insertBefore(radio, h.nextSibling);
+}
 function alAbrir(){
+  extrasIsushi();
   if(location.hash === "#isushi" || location.hash === "#supernova"){
     var g = pagina.querySelector(".posts"); if(g) g.classList.add("libres");
   }
