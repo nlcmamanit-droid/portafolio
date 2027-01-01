@@ -5,7 +5,15 @@
 /* ---------- 1. Estilos ---------- */
 var css = `
 /* sección proyectos */
-#proyectos{background:linear-gradient(150deg,#e3e8ee,#c9d1db)}
+#proyectos{background:var(--cream)}
+#inicio .sl.s3{background:linear-gradient(150deg,#e3e8ee,#c9d1db)}
+/* franja guinda con frases que suben */
+.puedo{background:#4c050d;color:#fdfcf3;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:0 clamp(16px,3vw,48px);padding:clamp(40px,6vw,80px) 20px;font-family:var(--disp)}
+.puedo .yo{font-size:clamp(34px,5.4vw,76px);letter-spacing:-.04em;white-space:nowrap}
+.puedo .yo b{font-weight:800}
+.puedo ul{position:relative;list-style:none;margin:0;padding:0;height:7em;width:9em;max-width:100%;overflow:hidden;font-size:clamp(22px,3vw,44px);letter-spacing:-.02em}
+.puedo li{position:absolute;left:0;top:2.8em;line-height:1.4em;white-space:nowrap;transition:transform .7s cubic-bezier(.6,0,.2,1),opacity .7s}
+@media (max-width:700px){.puedo{grid-template-columns:auto;justify-items:start;justify-content:start;padding-inline:24px;gap:8px}.puedo ul{font-size:21px}}
 #proyectos>div:first-child.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 #proyectos .cab .t{font-weight:400;font-size:clamp(44px,6.4vw,104px);line-height:.95;margin-top:14px}
 #proyectos .cab .t b{display:block;font-weight:800}
@@ -169,6 +177,31 @@ var reducir = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)"
   if(sinMouse && "IntersectionObserver" in window)
     new IntersectionObserver(function(e){ e[0].isIntersecting ? empezar() : parar(); }, {rootMargin:"-40% 0px -40% 0px"}).observe(pic);
 });
+
+/* ---------- 2c. Franja "Creo desde" debajo de Sobre mí ---------- */
+/* Cambia, agrega o quita frases aquí */
+var FRASES = ["la estrategia.","el contenido.","el diseño.","los datos.","las tendencias."];
+(function(){
+  var sobre = document.getElementById("sobre-mi"); if(!sobre) return;
+  var franja = el("section","puedo"), yo = el("div","yo"), ul = el("ul");
+  yo.innerHTML = "Creo <b>DESDE</b>";
+  var li = FRASES.map(function(f){ var x = el("li","",f); ul.appendChild(x); return x; });
+  franja.appendChild(yo); franja.appendChild(ul);
+  sobre.parentNode.insertBefore(franja, sobre.nextSibling);
+  var n = li.length, actual = 0, antes = [];
+  function pintar(){
+    li.forEach(function(x, i){
+      var d = ((i - actual) % n + n) % n; if(d > n/2) d -= n;
+      x.style.transition = (antes[i] !== undefined && Math.abs(d - antes[i]) > 1) ? "none" : "";
+      x.style.transform = "translateY(" + d*1.4 + "em)";
+      x.style.opacity = d === 0 ? 1 : Math.abs(d) === 1 ? .4 : Math.abs(d) === 2 ? .15 : 0;
+      antes[i] = d;
+    });
+  }
+  pintar();
+  if(!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches))
+    setInterval(function(){ actual = (actual + 1) % n; pintar(); }, 1600);
+})();
 
 /* ---------- 3. Movimiento al bajar ---------- */
 var quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
